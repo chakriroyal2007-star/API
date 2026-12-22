@@ -1,0 +1,13 @@
+{
+  "routes": [
+    {"path":"/api/v2/accounts/:id","method":"GET","upstream":"accounts","owner":"Accounts","auth":"Bearer","exposure":"public","release":"v2","responseFields":["id","status","accountNumber"]},
+    {"path":"/api/v2/catalog","method":"GET","upstream":"catalog","owner":"Commerce","auth":"None","exposure":"public"},
+    {"path":"/api/v2/checkout","method":"POST","upstream":"checkout","owner":"Commerce","auth":"Bearer","exposure":"public","flow":true},
+    {"path":"/api/v2/otp","method":"POST","upstream":"accounts","owner":"Accounts","auth":"Bearer","exposure":"public","flow":true},
+    {"path":"/api/v2/login","method":"POST","upstream":"accounts","owner":"Accounts","auth":"None","exposure":"public"},
+    {"path":"/api/v2/admin/summary","method":"GET","upstream":"operations","owner":"Operations","auth":"Bearer","exposure":"internal","roles":["admin"]},
+    {"path":"/api/v1/accounts/:id","method":"GET","upstream":"accounts","owner":"Accounts","auth":"Bearer","exposure":"public","retired":true,"release":"v1"},
+    {"path":"/api/v2/partner/status","method":"GET","upstream":"partners","owner":"Partnerships","auth":"Bearer","exposure":"partner","roles":["partner"]}
+  ],
+  "outbound":[{"method":"GET","url":"https://shipping.example.invalid/rates"}]
+}

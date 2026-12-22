@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>API Sentinel | Evidence</title>
+  <link rel="stylesheet" href="/project.css">
+  <script type="module" src="/project.js"></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <a class="logo" href="/"><span aria-hidden="true">◇</span> API Sentinel</a>
+    <nav aria-label="Project"><a href="/#architecture">Architecture</a><a href="/evidence" aria-current="page">Evidence</a><a class="nav-console" href="/console">Operator console <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section class="wrap evidence-hero">
+      <p class="eyebrow">Validation</p>
+      <h1>Project evidence</h1>
+      <p class="lead">Review the tested API inventory, detection outcomes, and gateway latency. The bundled scorecard uses local artifacts and synthetic telemetry.</p>
+      <div class="hero-actions">
+        <a class="cta" href="/evidence/bundled-evaluation.json" download>Download bundled scorecard <span aria-hidden="true">↓</span></a>
+        <a class="cta secondary" href="/console">Open operator console <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="wrap band">
+      <h2>Validated results</h2>
+      <div class="result-grid">
+        <article><strong>2 / 2</strong><span>Bundled shadow and zombie targets found</span></article>
+        <article><strong>7 / 7</strong><span>Synthetic abuse scenarios detected</span></article>
+        <article><strong>0 / 4</strong><span>Synthetic benign events flagged</span></article>
+        <article><strong>3.29 ms</strong><span>p95 added latency over 100 loopback pairs</span></article>
+      </div>
+      <p class="qualification">The latency run used sequential, warmed requests to the bundled catalog with the gateway in observe-only mode. Organizer-held-out and staging results require their respective datasets and environments.</p>
+    </section>
+    <section class="wrap band">
+      <h2>Evidence covered by the integration tests</h2>
+      <div class="feature-grid">
+        <article><h3>Discovery provenance</h3><p>Reconcile static inputs with live gateway observations and surface API9 findings for reachable shadow and zombie endpoints.</p></article>
+        <article><h3>Inline decisions</h3><p>Verify a scoped block and rollback. Suppress a response with an unexpected sensitive field before it reaches the client.</p></article>
+        <article><h3>Operator workflows</h3><p>Require operator sign-in in production. Evaluate labeled corpora and export runtime evidence from the private console.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="/">API Sentinel home</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+functions:
+  export:
+    events:
+      - httpApi:
+          method: GET
+          path: /api/v2/export

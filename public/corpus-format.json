@@ -1,0 +1,14 @@
+{
+  "inventory": {
+    "observations": ["GET /api/undocumented"],
+    "expected": [{"route": "GET /api/undocumented", "label": "shadow"}]
+  },
+  "cases": [
+    {
+      "expected": [],
+      "events": [
+        {"at": 1767225600000, "identity": "s-example-client", "route": "GET /api/undocumented", "success": true}
+      ]
+    }
+  ]
+}

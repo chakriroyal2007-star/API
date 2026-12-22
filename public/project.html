@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="API Sentinel is an inline API security gateway that discovers endpoints, detects misuse, and enforces reversible runtime policies.">
+  <title>API Sentinel | Project overview</title>
+  <link rel="stylesheet" href="./project.css">
+  <script type="module" src="./project.js"></script>
+</head>
+<body id="top">
+  <header class="site-header"><a class="logo" href="#top"><span aria-hidden="true">◇</span> API Sentinel</a><nav aria-label="Project"><a href="#architecture">Architecture</a><a href="/evidence">Evidence</a><a id="contact-nav" href="#contact" hidden>Contact</a><a class="nav-console" href="/console">Operator console <span aria-hidden="true">↗</span></a></nav></header>
+  <main>
+    <section class="hero wrap">
+      <div><p class="eyebrow">API discovery &amp; runtime defense</p><h1>Find the APIs you run.<br><span>Control how they’re used.</span></h1>
+      <p class="lead">API Sentinel reconciles code, deployment artifacts, and runtime observations into an API inventory. Its inline gateway learns usage patterns and applies time-limited actions with an audit trail.</p>
+      <div class="hero-actions"><a class="cta" href="/console">Open operator console <span aria-hidden="true">↗</span></a><a class="cta secondary" href="/evidence">Review evidence</a></div></div>
+      <div class="architecture-card" aria-label="Request path">
+        <div class="stream-label">Request path</div>
+        <div class="stream-step"><span>API client<small>Bearer identity when configured</small></span></div>
+        <div class="stream-step gateway"><span>Sentinel gateway<small>Context, evidence, and policy decision</small></span></div>
+        <div class="stream-step"><span>Protected service<small>Fixed upstream with its own authorization</small></span></div>
+      </div>
+    </section>
+    <section class="wrap band" id="architecture">
+      <p class="eyebrow">Architecture</p><h2>From discovery to enforcement</h2>
+      <div class="feature-grid">
+        <article><h3>Discover and reconcile</h3><p>Merge endpoint evidence from supported code, OpenAPI documents, ingress and gateway configuration, serverless manifests, APK strings, and live traffic. Trace inventory findings to their source.</p></article>
+        <article><h3>Detect identity-level abuse</h3><p>Analyze usage cadence, request volume, object context, and route sequences. Record evidence and map findings to the OWASP API Security Top 10.</p></article>
+        <article><h3>Act at the gateway</h3><p>Challenge, rate-limit, or block by identity and route. Operators can review evidence, issue a time-limited override, or roll back a policy.</p></article>
+      </div>
+    </section>
+    <section class="wrap band" id="validation">
+      <p class="eyebrow">Measured results</p><h2>Local validation</h2>
+      <div class="result-grid">
+        <article><strong>2 / 2</strong><span>Bundled inventory targets found</span></article>
+        <article><strong>7 / 7</strong><span>Synthetic abuse scenarios detected</span></article>
+        <article><strong>0 / 4</strong><span>Synthetic benign events flagged</span></article>
+        <article><strong>3.29 ms</strong><span>p95 added latency, 100 loopback pairs</span></article>
+      </div>
+      <p class="qualification">These results apply to the bundled estate, synthetic telemetry, and a local observe-only benchmark. Organizer-held-out scoring and deployment measurements depend on the target environment.</p>
+    </section>
+    <section class="wrap band" id="contact" hidden>
+      <p class="eyebrow">Project contact</p><h2 id="author">Get in touch</h2>
+      <a class="cta" id="email" hidden>Contact the author <span aria-hidden="true">↗</span></a>
+      <a class="cta secondary" id="repository" hidden>View repository <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="wrap"><span>API Sentinel</span><a href="#top" id="back-top">Back to top ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "api-sentinel",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "evaluate": "node src/evaluate.js",
+    "benchmark": "node src/benchmark.js"
+  }
+}

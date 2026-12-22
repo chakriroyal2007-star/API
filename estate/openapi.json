@@ -1,0 +1,15 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Sample commerce APIs", "version": "2", "x-owner": "Commerce"},
+  "security": [{"session": []}],
+  "paths": {
+    "/api/v2/accounts/{id}": {"get": {"x-owner": "Accounts"}},
+    "/api/v2/catalog": {"get": {"security": []}},
+    "/api/v2/checkout": {"post": {}},
+    "/api/v2/otp": {"post": {}},
+    "/api/v2/login": {"post": {"security": []}},
+    "/api/v2/admin/summary": {"get": {"x-owner": "Operations"}},
+    "/api/v1/accounts/{id}": {"get": {"deprecated": true, "x-owner": "Accounts"}},
+    "/api/v2/partner/status": {"get": {"x-owner": "Partnerships"}}
+  }
+}

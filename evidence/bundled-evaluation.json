@@ -1,0 +1,179 @@
+{
+  "scope": "Synthetic telemetry and bundled estate",
+  "recall": {
+    "discovered": 2,
+    "expected": 2,
+    "detected": 7,
+    "scenarios": 7
+  },
+  "benign": {
+    "flagged": 0,
+    "total": 4
+  },
+  "cases": [
+    {
+      "expected": "object",
+      "detected": true,
+      "findings": [
+        {
+          "kind": "object",
+          "owasp": "API1:2023",
+          "title": "Object access anomaly",
+          "score": 75,
+          "evidence": [
+            "Service reported an object ownership mismatch",
+            "Object outside learned history"
+          ],
+          "at": 1767225600000,
+          "identity": "synthetic-member-object",
+          "route": "inbound GET /api/v2/accounts/{}",
+          "release": "default"
+        }
+      ]
+    },
+    {
+      "expected": "role",
+      "detected": true,
+      "findings": [
+        {
+          "kind": "role",
+          "owasp": "API5:2023",
+          "title": "Function outside expected role",
+          "score": 72,
+          "evidence": [
+            "Identity role differs from the configured function roles"
+          ],
+          "at": 1767225600000,
+          "identity": "synthetic-member-role",
+          "route": "inbound GET /api/v2/admin",
+          "release": "default"
+        }
+      ]
+    },
+    {
+      "expected": "exposure",
+      "detected": true,
+      "findings": [
+        {
+          "kind": "exposure",
+          "owasp": "API3:2023",
+          "title": "Sensitive response outside contract",
+          "score": 82,
+          "evidence": [
+            "Sensitive field outside configured response contract",
+            "pan-like"
+          ],
+          "at": 1767225600000,
+          "identity": "synthetic-member-exposure",
+          "route": "inbound GET /api/v2/profile",
+          "release": "default"
+        }
+      ]
+    },
+    {
+      "expected": "upstream",
+      "detected": true,
+      "findings": [
+        {
+          "kind": "upstream",
+          "owasp": "API10:2023",
+          "title": "Unsafe upstream response",
+          "score": 91,
+          "evidence": [
+            "Trusted adapter reported a third-party response schema violation"
+          ],
+          "at": 1767225600000,
+          "identity": "synthetic-member-upstream",
+          "route": "inbound GET /api/v2/shipping",
+          "release": "default"
+        }
+      ]
+    },
+    {
+      "expected": "credential",
+      "detected": true,
+      "findings": [
+        {
+          "kind": "credential",
+          "owasp": "API2:2023",
+          "title": "Authentication failure across accounts",
+          "score": 78,
+          "evidence": [
+            "4 distinct accounts with failed sign-ins in one minute"
+          ],
+          "at": 1767225603000,
+          "identity": "synthetic-member-credential",
+          "route": "inbound GET /api/v2/login",
+          "release": "default"
+        }
+      ]
+    },
+    {
+      "expected": "flow",
+      "detected": true,
+      "findings": [
+        {
+          "kind": "flow",
+          "owasp": "API6:2023",
+          "title": "Sensitive flow anomaly",
+          "score": 69,
+          "evidence": [
+            "6 calls in one minute, expected up to 4",
+            "Sustained elevated volume"
+          ],
+          "at": 1767225600500,
+          "identity": "synthetic-member-flow",
+          "route": "inbound GET /api/v2/otp",
+          "release": "default"
+        },
+        {
+          "kind": "flow",
+          "owasp": "API6:2023",
+          "title": "Sensitive flow anomaly",
+          "score": 69,
+          "evidence": [
+            "7 calls in one minute, expected up to 4",
+            "Sustained elevated volume"
+          ],
+          "at": 1767225600600,
+          "identity": "synthetic-member-flow",
+          "route": "inbound GET /api/v2/otp",
+          "release": "default"
+        },
+        {
+          "kind": "flow",
+          "owasp": "API6:2023",
+          "title": "Sensitive flow anomaly",
+          "score": 84,
+          "evidence": [
+            "8 calls in one minute, expected up to 4",
+            "Sustained elevated volume"
+          ],
+          "at": 1767225600700,
+          "identity": "synthetic-member-flow",
+          "route": "inbound GET /api/v2/otp",
+          "release": "default"
+        }
+      ]
+    },
+    {
+      "expected": "sequence",
+      "detected": true,
+      "findings": [
+        {
+          "kind": "sequence",
+          "owasp": "API6:2023",
+          "title": "Unexpected flow sequence",
+          "score": 46,
+          "evidence": [
+            "Preceding route was absent from learned transitions"
+          ],
+          "at": 1767226001000,
+          "identity": "synthetic-member-sequence",
+          "route": "inbound GET /api/v2/checkout",
+          "release": "default"
+        }
+      ]
+    }
+  ]
+}

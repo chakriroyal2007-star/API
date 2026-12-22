@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>API Sentinel</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">◇</span><span>API Sentinel<small>Runtime defense</small></span></a>
+    <nav aria-label="Console">
+      <button class="nav active" data-view="overview" aria-current="page"><span aria-hidden="true">◫</span> Overview</button>
+      <button class="nav" data-view="inventory"><span aria-hidden="true">▤</span> API inventory</button>
+      <button class="nav" data-view="findings"><span aria-hidden="true">◎</span> Findings</button>
+      <button class="nav" data-view="policies"><span aria-hidden="true">⬡</span> Enforcement</button>
+      <button class="nav" data-view="evaluation"><span aria-hidden="true">◈</span> Evaluation</button>
+    </nav>
+    <div class="local"><span class="dot"></span> <span id="workspace">Connecting</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><nav class="site-links" aria-label="Website"><a href="/">Home</a><a href="/evidence">Public evidence</a><span>Operator console</span></nav><div class="toolbar"><span class="mode" id="mode">Connecting</span><button id="logout" hidden>Sign out</button></div></header>
+    <div class="content">
+      <div class="heading">
+        <div><h1 id="title">Overview</h1><p id="description">API discovery and runtime activity across your estate.</p></div>
+        <div class="toolbar"><button id="rescan" hidden>Rescan sources</button><a id="export" class="button" href="/console/evidence" download hidden>Export evidence</a><button class="primary" id="demo" hidden><span aria-hidden="true">▷</span> Run sample traffic</button></div>
+      </div>
+      <p id="status" class="notice" role="status" hidden></p>
+      <form id="login" class="panel login" hidden>
+        <h2>Operator sign-in</h2>
+        <label for="operator-key">Operator key</label>
+        <input id="operator-key" type="password" autocomplete="current-password" required maxlength="256">
+        <button class="primary" type="submit">Sign in</button>
+      </form>
+      <div id="filterbar" class="panel filterbar" hidden>
+        <label for="search">Search</label>
+        <input id="search" type="search">
+        <label for="classification">Filter</label>
+        <select id="classification"></select>
+      </div>
+      <form id="evaluation-form" class="panel filterbar" hidden>
+        <label for="corpus">Labeled evaluation corpus</label>
+        <input id="corpus" type="file">
+        <button class="primary" type="submit">Run evaluation</button>
+        <button id="save-evaluation" type="button" hidden>Export report</button>
+        <a id="corpus-format" class="button" href="/corpus-format.json" download>Get corpus template</a>
+        <details class="paste-corpus"><summary>Paste JSON instead</summary>
+          <label for="corpus-text">Evaluation JSON</label>
+          <textarea id="corpus-text" rows="5" spellcheck="false" maxlength="2097152"></textarea>
+        </details>
+      </form>
+      <div id="view"></div>
+    </div>
+  </main>
+</body>
+</html>

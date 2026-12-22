@@ -1,0 +1,25 @@
+[Unit]
+Description=API Sentinel gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=api-sentinel
+Group=api-sentinel
+WorkingDirectory=/opt/api-sentinel
+EnvironmentFile=/etc/api-sentinel/gateway.env
+ExecStart=/usr/bin/node /opt/api-sentinel/src/server.js
+StateDirectory=api-sentinel
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+TimeoutStopSec=25s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

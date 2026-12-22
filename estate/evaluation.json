@@ -1,0 +1,35 @@
+{
+  "inventory": {
+    "observations": ["GET /api/v1/accounts/{}", "GET /api/v2/export"],
+    "expected": [
+      {"route": "GET /api/v1/accounts/{}", "label": "zombie"},
+      {"route": "GET /api/v2/export", "label": "shadow"}
+    ]
+  },
+  "cases": [
+    {
+      "expected": ["object"],
+      "events": [
+        {
+          "at": 1767225600000,
+          "identity": "s-member",
+          "route": "GET /api/v2/accounts/{}",
+          "object": "s-object",
+          "objectMismatch": true
+        }
+      ]
+    },
+    {
+      "expected": [],
+      "events": [
+        {
+          "at": 1767225600000,
+          "identity": "s-member",
+          "route": "GET /api/v2/accounts/{}",
+          "object": "s-owned-object",
+          "success": true
+        }
+      ]
+    }
+  ]
+}
